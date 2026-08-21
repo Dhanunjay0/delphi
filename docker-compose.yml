@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: delphi-postgres
+    environment:
+      POSTGRES_USER: delphi
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: delphi
+    ports:
+      - "5432:5432"
+    volumes:
+      - delphi_pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  delphi_pgdata:
